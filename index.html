@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kray Tech — Automação e IA para Atendimento e Agendamentos</title>
+  <meta name="description" content="Automatize o atendimento e os agendamentos do seu negócio no WhatsApp 24 horas por dia com inteligência artificial sob medida." />
+  <link rel="icon" type="image/jpeg" href="./logo_kraytech.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Hierarquia de planos em camadas para separar fundo, seções, cards e hardware */
+      --bg-base: #0E1525;
+      --bg-band: #141E33;
+      --bg-card: #19243C;
+      --bg-card-hover: #1E2B47;
+      --bg-deep: #090D16;
+
+      --cyan: #38BDF8;
+      --cyan-hover: #7DD3FC;
+      --cyan-glow: rgba(56, 189, 248, 0.16);
+      --whats: #1DA851;
+      --whats-hover: #189346;
+
+      /* Cores tradicionais WhatsApp Light */
+      --wa-header: #008069;
+      --wa-status-bar: #006B58;
+      --wa-bg: #EFEAE2;
+      --wa-in: #FFFFFF;
+      --wa-out: #D9FDD3;
+      --wa-text: #111B21;
+      --wa-tick: #53BDEB;
+      --wa-muted: #667781;
+
+      --white: #F8FAFC;
+      --text-muted: #A3B3C9;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-band: rgba(56, 189, 248, 0.16);
+      --border-cyan: rgba(56, 189, 248, 0.45);
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 15% 65%, rgba(56, 189, 248, 0.08), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 92px;
+      gap: 16px;
+    }
+
+    /* Lockup da Marca */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-k-box {
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-link:hover .brand-k-box {
+      transform: translateY(-1px);
+    }
+
+    .brand-k-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+    }
+
+    .brand-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: #CBD5E1;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-whats {
+      background-color: var(--whats);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-whats:hover {
+      background-color: var(--whats-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .btn-whats-icon {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      background-color: var(--cyan);
+      color: #06101D;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--cyan-hover);
+      color: #06101D;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.92rem;
+    }
+
+    .btn-sm .btn-whats-icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge-mono {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-domain {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Realistic Smartphone Frame com halo de contraste para recortar a carcaça */
+    .wa-wrapper {
+      max-width: 334px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .wa-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .phone-chassis {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(145deg, #475569, #1E293B);
+      padding: 4px;
+      border-radius: 46px;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(148, 163, 184, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .phone-chassis::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 118px;
+      width: 3px;
+      height: 36px;
+      background: #475569;
+      border-radius: 3px 0 0 3px;
+      box-shadow: 0 50px 0 #475569;
+    }
+
+    .phone-chassis::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 148px;
+      width: 3px;
+      height: 58px;
+      background: #475569;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .phone-bezel {
+      background: #080A0F;
+      padding: 8px;
+      border-radius: 42px;
+    }
+
+    .wa-phone {
+      width: 100%;
+      background: var(--wa-bg);
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-statusbar {
+      background: var(--wa-status-bar);
+      color: #FFFFFF;
+      padding: 8px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .phone-island {
+      width: 76px;
+      height: 19px;
+      background: #080A0F;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.15);
+    }
+
+    .phone-camera {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2D4A77, #0B1221 70%);
+      border: 1px solid #1E293B;
+    }
+
+    .phone-sys-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .phone-sys-icons svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .wa-topbar {
+      background: var(--wa-header);
+      padding: 8px 11px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    .wa-profile {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .wa-back {
+      color: #FFFFFF;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .wa-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #0A0E17;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wa-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .wa-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wa-name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .wa-name-row strong {
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .wa-verified {
+      width: 13px;
+      height: 13px;
+      color: #34E075;
+      flex-shrink: 0;
+    }
+
+    .wa-status {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.69rem;
+      line-height: 1.2;
+      min-height: 13px;
+    }
+
+    .wa-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+    }
+
+    .wa-actions svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .wa-chat-area {
+      height: 445px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background-color: #EFEAE2;
+      background-image:
+        radial-gradient(rgba(17, 27, 33, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(0, 128, 105, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    .wa-chat-area::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .wa-chat-area::-webkit-scrollbar-thumb {
+      background: rgba(17, 27, 33, 0.18);
+      border-radius: 4px;
+    }
+
+    .wa-date-chip {
+      align-self: center;
+      background: #FFFFFF;
+      color: #54656F;
+      font-size: 0.67rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.1);
+      flex-shrink: 0;
+    }
+
+    @keyframes msgPop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wa-bubble {
+      position: relative;
+      max-width: 85%;
+      padding: 7px 10px 6px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: var(--wa-text);
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.13);
+      animation: msgPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .wa-out {
+      align-self: flex-end;
+      background: var(--wa-out);
+      border-top-right-radius: 0;
+      margin-right: 5px;
+    }
+
+    .wa-out::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -6px;
+      width: 0;
+      height: 0;
+      border-top: 7px solid var(--wa-out);
+      border-right: 6px solid transparent;
+    }
+
+    .wa-in {
+      align-self: flex-start;
+      background: var(--wa-in);
+      border-top-left-radius: 0;
+      margin-left: 5px;
+    }
+
+    .wa-in::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -6px;
+      width: 0;
+      height: 0;
+      border-top: 7px solid var(--wa-in);
+      border-left: 6px solid transparent;
+    }
+
+    .wa-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      float: right;
+      margin-left: 8px;
+      margin-top: 4px;
+      font-size: 0.63rem;
+      color: var(--wa-muted);
+    }
+
+    .wa-meta svg {
+      width: 13px;
+      height: 13px;
+      color: #8696A0;
+      transition: color 0.35s ease;
+    }
+
+    .wa-meta svg.read {
+      color: var(--wa-tick);
+    }
+
+    .wa-typing {
+      align-self: flex-start;
+      background: var(--wa-in);
+      border-radius: 9px;
+      border-top-left-radius: 0;
+      margin-left: 5px;
+      padding: 10px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 1.5px rgba(11, 20, 26, 0.13);
+      animation: msgPop 0.25s ease forwards;
+      flex-shrink: 0;
+    }
+
+    .wa-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8696A0;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+
+    .wa-typing span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .wa-typing span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+      }
+      30% {
+        transform: translateY(-4px);
+        opacity: 1;
+      }
+    }
+
+    .wa-calendar-badge {
+      margin-top: 2px;
+      background: #FFFFFF;
+      border-left: 4px solid #00A884;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #008069;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+      animation: msgPop 0.35s ease forwards;
+      flex-shrink: 0;
+    }
+
+    .wa-input-bar {
+      background: #EFEAE2;
+      padding: 6px 8px 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-input-box {
+      flex: 1;
+      background: #FFFFFF;
+      color: #667781;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.08);
+    }
+
+    .wa-input-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-input-left svg {
+      width: 16px;
+      height: 16px;
+      color: #54656F;
+      flex-shrink: 0;
+    }
+
+    .wa-input-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #54656F;
+    }
+
+    .wa-input-icons svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .wa-mic-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #00A884;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(11, 20, 26, 0.18);
+    }
+
+    .wa-mic-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .phone-home-bar {
+      background: #EFEAE2;
+      padding: 4px 0 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-home-pill {
+      width: 104px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(17, 27, 33, 0.28);
+    }
+
+    .wa-sim-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding: 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .wa-replay-btn {
+      background: rgba(25, 36, 60, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wa-replay-btn:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-glow);
+    }
+
+    /* ============================================================
+       FAIXAS DE SEÇÃO ALTERNADAS (SEPARAÇÃO VISUAL CLARA)
+    ============================================================ */
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .section-elevated {
+      background-color: var(--bg-band);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%);
+      border-top: 1px solid var(--border-band);
+      border-bottom: 1px solid var(--border-band);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* ============================================================
+       SHOWCASE DO PAINEL DE GESTÃO (NOTEBOOK DESKTOP -> TABLET MOBILE)
+    ============================================================ */
+    .panel-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 40px;
+    }
+
+    .panel-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .panel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .panel-pill span {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    /* Carcaça Realista Estilo MacBook no Desktop */
+    .macbook-stage {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .macbook-stage::before {
+      content: "";
+      position: absolute;
+      inset: -16px 4% 12px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .macbook-lid {
+      position: relative;
+      z-index: 1;
+      width: 86%;
+      margin: 0 auto;
+      background: #14171F;
+      border: 2px solid #4B5563;
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 16px 16px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .macbook-webcam {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2C2F36;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .macbook-webcam::after {
+      content: "";
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: #1A4B8C;
+    }
+
+    .macbook-screen {
+      background: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra inferior exclusiva para o modo Tablet no mobile */
+    .tablet-home-bar {
+      display: none;
+    }
+
+    .macbook-hinge {
+      position: relative;
+      z-index: 1;
+      width: 86%;
+      height: 14px;
+      margin: 0 auto;
+      background: #0D1017;
+      border-left: 2px solid #374151;
+      border-right: 2px solid #374151;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .macbook-base {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 22px;
+      background: linear-gradient(90deg, #9CA1A9 0%, #E2E5EA 3%, #CFD4DC 50%, #E2E5EA 97%, #9CA1A9 100%);
+      border-radius: 3px 3px 16px 16px;
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .macbook-notch {
+      width: 136px;
+      height: 8px;
+      background: #8B9098;
+      border-radius: 0 0 8px 8px;
+      margin: 0 auto;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Barra do Navegador dentro do Painel */
+    .browser-bar {
+      background: #131B2E;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      gap: 12px;
+    }
+
+    .browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #EF4444; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #22C55E; }
+
+    .browser-url {
+      flex: 1;
+      max-width: 340px;
+      background: #090D16;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .browser-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      animation: pulseLive 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .dash-body {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .dash-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dash-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dash-brand-mini img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .dash-brand-mini strong {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--white);
+    }
+
+    .dash-brand-mini span {
+      color: var(--cyan);
+    }
+
+    .dash-date-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      background: var(--cyan-glow);
+      border: 1px solid var(--border-cyan);
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+
+    .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .dash-kpi-card {
+      background: #121A2C;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .dash-kpi-card.highlight {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .dash-kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .dash-kpi-value {
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .dash-kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #34D399;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .dash-schedule-box {
+      background: #111829;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .dash-schedule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .dash-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dash-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #172136;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: all 0.35s ease;
+    }
+
+    .dash-slot-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dash-slot-time {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 5px 10px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .dash-slot-info strong {
+      display: block;
+      color: var(--white);
+      font-size: 0.94rem;
+      line-height: 1.3;
+    }
+
+    .dash-slot-info small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    .dash-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dash-badge-ok {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ADE80;
+      border: 1px solid rgba(34, 197, 94, 0.36);
+    }
+
+    .dash-badge-ia {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .dash-badge-free {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+    }
+
+    .dash-slot.new-booking {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), #172136);
+      animation: msgPop 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Section Headers */
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Cards Sólidos com Alto Contraste */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-cyan);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .niche-list {
+      list-style: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .niche-list li {
+      color: var(--white);
+      font-size: 0.93rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .niche-list li::before {
+      content: "✓";
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Steps */
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* CTA Banner com Mascote Bot Kray Tech */
+    .cta-box {
+      background: linear-gradient(135deg, #1B2742, #121B2E);
+      border: 1px solid var(--border-cyan);
+      border-radius: 24px;
+      padding: 44px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-content {
+      text-align: left;
+      z-index: 1;
+    }
+
+    .cta-content h2 {
+      max-width: 560px;
+      margin-bottom: 14px;
+    }
+
+    .cta-content p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .cta-bot-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .cta-bot-stage::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .cta-bot-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 255px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+      animation: botFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border-subtle);
+      padding: 44px 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-info {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-info a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Responsive Geral */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-k-box {
+        width: 64px;
+        height: 64px;
+      }
+
+      .brand-title {
+        font-size: 1.04rem;
+      }
+
+      .brand-tagline {
+        font-size: 0.56rem;
+        letter-spacing: 0.14em;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .cta-box {
+        padding: 36px 24px;
+        text-align: center;
+      }
+
+      .cta-content {
+        text-align: center;
+      }
+
+      .cta-content h2,
+      .cta-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-bot-img {
+        max-width: 210px;
+        margin: 0 auto;
+      }
+    }
+
+    /* OPÇÃO 2: No Mobile (<= 680px), o Notebook vira um Tablet / Painel App vertical elegante */
+    @media (max-width: 680px) {
+      .macbook-stage {
+        max-width: 420px;
+      }
+
+      .macbook-hinge,
+      .macbook-base {
+        display: none;
+      }
+
+      .macbook-lid {
+        width: 100%;
+        background: linear-gradient(145deg, #334155, #141923);
+        border: 2px solid #475569;
+        border-radius: 30px;
+        padding: 12px 10px 10px;
+        box-shadow:
+          0 24px 52px rgba(0, 0, 0, 0.72),
+          0 0 0 1px rgba(255, 255, 255, 0.12),
+          inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      }
+
+      .macbook-webcam {
+        width: 8px;
+        height: 8px;
+        margin-bottom: 10px;
+      }
+
+      .macbook-screen {
+        border-radius: 20px;
+      }
+
+      .tablet-home-bar {
+        display: flex;
+        justify-content: center;
+        padding-top: 9px;
+      }
+
+      .tablet-home-bar span {
+        width: 96px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.45);
+      }
+
+      .browser-bar {
+        padding: 9px 12px;
+      }
+
+      .browser-dots {
+        display: none;
+      }
+
+      .browser-url {
+        max-width: none;
+        text-align: left;
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+
+      .dash-body {
+        padding: 16px;
+        gap: 14px;
+      }
+
+      .dash-brand-mini strong {
+        font-size: 0.96rem;
+      }
+
+      .dash-date-pill {
+        font-size: 0.68rem;
+        padding: 4px 9px;
+      }
+
+      .dash-kpis {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .dash-kpi-card {
+        padding: 10px 10px;
+        border-radius: 10px;
+      }
+
+      .dash-kpi-label {
+        font-size: 0.68rem;
+      }
+
+      .dash-kpi-value {
+        font-size: 1.18rem;
+      }
+
+      .dash-kpi-sub {
+        font-size: 0.62rem;
+      }
+
+      .dash-schedule-box {
+        padding: 12px;
+      }
+
+      .dash-schedule-head {
+        font-size: 0.7rem;
+      }
+
+      .dash-slot {
+        flex-direction: row;
+        align-items: center;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .dash-slot-left {
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .dash-slot-time {
+        font-size: 0.76rem;
+        padding: 4px 7px;
+      }
+
+      .dash-slot-info strong {
+        font-size: 0.86rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dash-slot-info small {
+        font-size: 0.72rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .dash-badge {
+        font-size: 0.66rem;
+        padding: 4px 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="brand-link" aria-label="Kray Tech — Automação e IA">
+        <div class="brand-k-box">
+          <img src="./logo_kraytech.jpeg" alt="Símbolo Kray Tech" class="brand-k-img" />
+        </div>
+        <div class="brand-wordmark">
+          <div class="brand-title">KRAY <span>TECH</span></div>
+          <div class="brand-tagline">AUTOMAÇÃO E IA</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#painel">Painel</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#segmentos">Segmentos</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
+
+      <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Vim%20pelo%20site%20kraytech.com.br%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-whats btn-sm">
+        <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
+        Agendar demonstração
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Fundo Base #0E1525) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-mono">
+            <span class="badge-dot"></span>
+            KRAY TECH • AUTOMAÇÃO E IA
+          </div>
+          <h1>Automação e IA para o seu <span>atendimento</span></h1>
+          <p class="hero-subtitle">
+            Agendamentos e respostas inteligentes no WhatsApp 24 horas por dia. Atenda seus clientes na hora, preencha sua agenda automaticamente e elimine tarefas repetitivas.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Quero%20testar%20o%20assistente%20de%20IA%20da%20Kray%20Tech." target="_blank" rel="noopener" class="btn btn-whats">
+              <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
+              Testar assistente no WhatsApp
+            </a>
+            <a href="#painel" class="btn btn-secondary">
+              Ver painel em ação
+            </a>
+          </div>
+          <div class="hero-domain">kraytech.com.br</div>
+        </div>
+
+        <!-- Smartphone proporcional (9:19.5) com WhatsApp Light clássico -->
+        <div class="wa-wrapper">
+          <div class="phone-chassis">
+            <div class="phone-bezel">
+              <div class="wa-phone" aria-label="Simulação animada de atendimento no WhatsApp">
+                <!-- Barra do Sistema Operacional -->
+                <div class="phone-statusbar" aria-hidden="true">
+                  <span>09:42</span>
+                  <div class="phone-island">
+                    <span class="phone-camera"></span>
+                  </div>
+                  <div class="phone-sys-icons">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h20V2L2 20z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12 12 12s4.7 1 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                  </div>
+                </div>
+
+                <!-- Cabeçalho clássico WhatsApp -->
+                <div class="wa-topbar">
+                  <div class="wa-profile">
+                    <span class="wa-back">←</span>
+                    <div class="wa-avatar">
+                      <img src="./logo_kraytech.jpeg" alt="Ícone Kray Tech" />
+                    </div>
+                    <div class="wa-title-wrap">
+                      <div class="wa-name-row">
+                        <strong>Assistente Kray Tech</strong>
+                        <svg class="wa-verified" viewBox="0 0 24 24" fill="currentColor" aria-label="Conta comercial verificada">
+                          <path d="M12 2l2.39 2.18 3.21-.38.75 3.14 2.81 1.61-1.3 2.96 1.3 2.96-2.81 1.61-.75 3.14-3.21-.38L12 22l-2.39-2.18-3.21.38-.75-3.14-2.81-1.61 1.3-2.96-1.3-2.96 2.81-1.61.75-3.14 3.21.38L12 2zm-1.41 13.41l6.36-6.36-1.41-1.41-4.95 4.95-2.12-2.12-1.41 1.41 3.53 3.53z"/>
+                        </svg>
+                      </div>
+                      <span class="wa-status" id="wa-status-text">online</span>
+                    </div>
+                  </div>
+                  <div class="wa-actions" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                  </div>
+                </div>
+
+                <!-- Área do Chat -->
+                <div class="wa-chat-area" id="wa-chat-feed">
+                  <div class="wa-date-chip">Hoje</div>
+                </div>
+
+                <!-- Barra de Digitação -->
+                <div class="wa-input-bar" aria-hidden="true">
+                  <div class="wa-input-box">
+                    <div class="wa-input-left">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                      <span>Mensagem</span>
+                    </div>
+                    <div class="wa-input-icons">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                    </div>
+                  </div>
+                  <div class="wa-mic-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                  </div>
+                </div>
+
+                <!-- Barra de Gesto Inferior do Smartphone -->
+                <div class="phone-home-bar" aria-hidden="true">
+                  <span class="phone-home-pill"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa-sim-footer">
+            <span>● Demonstração automática</span>
+            <button type="button" class="wa-replay-btn" id="wa-replay-btn">↻ Repetir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Showcase do Painel (MacBook no Desktop -> Tablet no Mobile) -->
+    <section id="painel" class="section-elevated">
+      <div class="container">
+        <div class="panel-intro">
+          <span class="section-tag">// controle total em tempo real</span>
+          <h2>Acompanhe toda a sua agenda em um painel simples e direto</h2>
+          <p class="section-desc">
+            Assim que o cliente confirma pelo WhatsApp, o horário aparece automaticamente na sua tela — organizado por profissional, serviço e status de confirmação.
+          </p>
+
+          <div class="panel-pills-row">
+            <div class="panel-pill"><span>01</span> Sincronização instantânea</div>
+            <div class="panel-pill"><span>02</span> Visão clara de horários e valores</div>
+            <div class="panel-pill"><span>03</span> Acesso pelo celular ou computador</div>
+          </div>
+        </div>
+
+        <!-- Dispositivo Adaptativo: MacBook no Desktop / Tablet no Mobile -->
+        <div class="macbook-stage">
+          <div class="macbook-lid">
+            <div class="macbook-webcam" aria-hidden="true"></div>
+
+            <div class="macbook-screen" aria-label="Simulação animada do painel de agendamentos Kray Tech">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url">painel.kraytech.com.br/agenda</div>
+                <div class="browser-live-pill">
+                  <span class="browser-live-dot"></span>
+                  AO VIVO
+                </div>
+              </div>
+
+              <div class="dash-body">
+                <div class="dash-header-row">
+                  <div class="dash-brand-mini">
+                    <img src="./logo_kraytech.jpeg" alt="" aria-hidden="true" />
+                    <strong>KRAY <span>TECH</span> • Agenda</strong>
+                  </div>
+                  <div class="dash-date-pill">HOJE • QUARTA-FEIRA</div>
+                </div>
+
+                <div class="dash-kpis">
+                  <div class="dash-kpi-card" id="kpi-card-count">
+                    <span class="dash-kpi-label">Agendados hoje</span>
+                    <span class="dash-kpi-value" id="kpi-count">8</span>
+                    <span class="dash-kpi-sub" id="kpi-count-sub">via WhatsApp IA</span>
+                  </div>
+                  <div class="dash-kpi-card" id="kpi-card-rev">
+                    <span class="dash-kpi-label">Previsto no dia</span>
+                    <span class="dash-kpi-value" id="kpi-rev">R$ 540</span>
+                    <span class="dash-kpi-sub">+100% automático</span>
+                  </div>
+                  <div class="dash-kpi-card">
+                    <span class="dash-kpi-label">Taxa de presença</span>
+                    <span class="dash-kpi-value">96%</span>
+                    <span class="dash-kpi-sub">lembretes ativos</span>
+                  </div>
+                </div>
+
+                <div class="dash-schedule-box">
+                  <div class="dash-schedule-head">
+                    <span>PRÓXIMOS HORÁRIOS DO DIA</span>
+                    <span id="dash-sync-status">Sincronizado</span>
+                  </div>
+
+                  <div class="dash-slots" id="dash-slots-list">
+                    <!-- Preenchido e animado via JS -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Barra inferior do modo Tablet (visível apenas no celular) -->
+            <div class="tablet-home-bar" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="macbook-hinge" aria-hidden="true"></div>
+          <div class="macbook-base" aria-hidden="true">
+            <div class="macbook-notch"></div>
+          </div>
+
+          <div class="wa-sim-footer">
+            <span>● Sincronização automática com o WhatsApp</span>
+            <button type="button" class="wa-replay-btn" id="dash-replay-btn">↻ Repetir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefícios (Fundo Base #0E1525 + Cards Sólidos #19243C) -->
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// por que automatizar</span>
+          <h2>Seu atendimento funcionando mesmo quando você está ocupado</h2>
+          <p class="section-desc">
+            Não perca clientes por demora na resposta. Nossa inteligência artificial conversa de forma natural, entende o que o cliente precisa e organiza sua agenda.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">24/7</div>
+            <h3>Atendimento imediato</h3>
+            <p>
+              Respostas em segundos no WhatsApp, inclusive à noite, nos fins de semana e durante os horários de pico do seu negócio.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">⇄</div>
+            <h3>Agendamento integrado</h3>
+            <p>
+              O assistente consulta horários livres, agenda, reagenda ou cancela diretamente na sua grade, sem conflitos de horário.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">✓</div>
+            <h3>Menos faltas na agenda</h3>
+            <p>
+              Envio automático de confirmações e lembretes antes do atendimento, reduzindo horários vagos e esquecimentos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmentos (Faixa Elevada #141E33 + Cards Sólidos #19243C) -->
+    <section id="segmentos" class="section-elevated">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// soluções sob medida</span>
+          <h2>Adaptado à rotina do seu negócio</h2>
+          <p class="section-desc">
+            Configuramos a personalidade, os serviços, os valores e as regras de atendimento específicas da sua empresa.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Barbearias, Salões e Estética</h3>
+            <p>
+              Deixe seus clientes escolherem o profissional, o serviço e o melhor horário sem interromper quem está atendendo na cadeira.
+            </p>
+            <ul class="niche-list">
+              <li>Escolha automática de profissional e serviço</li>
+              <li>Consulta de preços e duração de cada procedimento</li>
+              <li>Painel simples para acompanhar os horários do dia</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Clínicas, Consultórios e Terapeutas</h3>
+            <p>
+              Acolhimento humanizado e discreto para triagem inicial, dúvidas sobre convênios ou sessões e marcação de consultas.
+            </p>
+            <ul class="niche-list">
+              <li>Atendimento cordial e alinhado ao perfil da clínica</li>
+              <li>Organização de sessões recorrentes e retornos</li>
+              <li>Lembretes automáticos para confirmação de presença</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como Funciona (Fundo Base #0E1525 + Cards Sólidos #19243C) -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// implantação rápida</span>
+          <h2>Como colocamos no ar para você</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-number">PASSO 01</span>
+            <h3>Mapeamento e Configuração</h3>
+            <p>
+              Reunimos os serviços, horários de funcionamento, preços e dúvidas frequentes do seu negócio para treinar o seu assistente.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="step-number">PASSO 02</span>
+            <h3>Conexão com seu WhatsApp</h3>
+            <p>
+              Integramos o assistente ao número da sua empresa e conectamos a agenda online para gestão em tempo real.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="step-number">PASSO 03</span>
+            <h3>Acompanhamento Contínuo</h3>
+            <p>
+              Você acompanha todas as conversas e agendamentos pelo painel de gestão, com suporte direto da equipe Kray Tech.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final com Mascote Bot Kray Tech -->
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-content">
+            <span class="section-tag">// dê o próximo passo</span>
+            <h2>Quer ver como a IA atende seus clientes na prática?</h2>
+            <p>
+              Converse agora com nosso assistente de demonstração no WhatsApp ou agende uma apresentação rápida para o seu negócio.
+            </p>
+            <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20Kray%20Tech%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn btn-whats">
+              <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
+              Falar com a Kray Tech no WhatsApp
+            </a>
+          </div>
+
+          <div class="cta-bot-stage">
+            <img src="./bot_kraytech.png" alt="Assistente Virtual Kray Tech" class="cta-bot-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-grid">
+      <a href="#" class="brand-link" aria-label="Kray Tech — Automação e IA">
+        <div class="brand-k-box">
+          <img src="./logo_kraytech.jpeg" alt="Símbolo Kray Tech" class="brand-k-img" />
+        </div>
+        <div class="brand-wordmark">
+          <div class="brand-title">KRAY <span>TECH</span></div>
+          <div class="brand-tagline">AUTOMAÇÃO E IA</div>
+        </div>
+      </a>
+      <div class="footer-info">
+        <p><strong>Kray Tech — Automação e IA</strong> • Campo Largo / Curitiba - PR</p>
+        <p>Contato: <a href="mailto:contato@kraytech.com.br">contato@kraytech.com.br</a> • <a href="https://kraytech.com.br">kraytech.com.br</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* 1. Simulação do WhatsApp no Smartphone */
+    (function () {
+      const chatFeed = document.getElementById('wa-chat-feed');
+      const statusText = document.getElementById('wa-status-text');
+      const replayBtn = document.getElementById('wa-replay-btn');
+
+      const doubleTickSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg>';
+
+      const scriptSteps = [
+        { type: 'out', text: 'Oi! 👋 Tudo bem? Quais os valores dos atendimentos e vocês têm horário hoje?', time: '09:40', delay: 1800 },
+        { type: 'read', delay: 1600 },
+        { type: 'typing', duration: 3400 },
+        { type: 'in', text: 'Olá! 😊 Tudo ótimo por aqui! Nossos valores hoje são:<br>• Atendimento Padrão: <strong>R$ 50</strong><br>• Combo Completo: <strong>R$ 85</strong> ✨', time: '09:40', delay: 500 },
+        { type: 'typing', duration: 3200 },
+        { type: 'in', text: 'Para hoje temos horários livres às <strong>14:00</strong> e às <strong>16:30</strong> 📅. Qual prefere?', time: '09:41', delay: 500 },
+        { type: 'out', text: 'Gostei do Combo Completo! Pode ser às 14:00 👍', time: '09:41', delay: 4200 },
+        { type: 'read', delay: 1500 },
+        { type: 'typing', duration: 3300 },
+        { type: 'in', text: 'Perfeito! ✅ Agendamento confirmado para hoje às <strong>14:00</strong>. Você receberá um lembrete automático antes 🔔', time: '09:42', delay: 500 },
+        { type: 'badge', left: '📅 HOJE • COMBO COMPLETO', right: '14:00 • Confirmado ✅', delay: 1300 }
+      ];
+
+      let timers = [];
+
+      function clearTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+      }
+
+      function scrollChatBottom() {
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      function removeTyping() {
+        const existing = chatFeed.querySelector('.wa-typing');
+        if (existing) existing.remove();
+        statusText.textContent = 'online';
+      }
+
+      function markLastOutgoingRead() {
+        const ticks = chatFeed.querySelectorAll('.wa-out .wa-meta svg');
+        if (ticks.length) {
+          ticks[ticks.length - 1].classList.add('read');
+        }
+      }
+
+      function appendMessage(step) {
+        removeTyping();
+
+        if (step.type === 'badge') {
+          const badge = document.createElement('div');
+          badge.className = 'wa-calendar-badge';
+          badge.innerHTML = '<span>' + step.left + '</span><span>' + step.right + '</span>';
+          chatFeed.appendChild(badge);
+          scrollChatBottom();
+          return;
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = 'wa-bubble ' + (step.type === 'out' ? 'wa-out' : 'wa-in');
+        const tickHtml = step.type === 'out' ? doubleTickSvg : '';
+        bubble.innerHTML = step.text + '<span class="wa-meta">' + step.time + tickHtml + '</span>';
+        chatFeed.appendChild(bubble);
+        scrollChatBottom();
+      }
+
+      function showTyping() {
+        removeTyping();
+        statusText.textContent = 'digitando...';
+        const typing = document.createElement('div');
+        typing.className = 'wa-typing';
+        typing.innerHTML = '<span></span><span></span><span></span>';
+        chatFeed.appendChild(typing);
+        scrollChatBottom();
+      }
+
+      function runSimulation() {
+        clearTimers();
+        chatFeed.innerHTML = '<div class="wa-date-chip">Hoje</div>';
+        statusText.textContent = 'online';
+
+        let elapsed = 0;
+
+        scriptSteps.forEach(function (step) {
+          if (step.type === 'typing') {
+            timers.push(setTimeout(showTyping, elapsed));
+            elapsed += step.duration;
+          } else if (step.type === 'read') {
+            elapsed += step.delay;
+            timers.push(setTimeout(markLastOutgoingRead, elapsed));
+          } else {
+            elapsed += step.delay;
+            timers.push(setTimeout(function () {
+              appendMessage(step);
+            }, elapsed));
+          }
+        });
+
+        timers.push(setTimeout(runSimulation, elapsed + 12000));
+      }
+
+      replayBtn.addEventListener('click', runSimulation);
+      runSimulation();
+    })();
+
+    /* 2. Simulação do Painel de Agenda */
+    (function () {
+      const slotsList = document.getElementById('dash-slots-list');
+      const kpiCount = document.getElementById('kpi-count');
+      const kpiCountSub = document.getElementById('kpi-count-sub');
+      const kpiRev = document.getElementById('kpi-rev');
+      const kpiCardCount = document.getElementById('kpi-card-count');
+      const kpiCardRev = document.getElementById('kpi-card-rev');
+      const syncStatus = document.getElementById('dash-sync-status');
+      const dashReplayBtn = document.getElementById('dash-replay-btn');
+
+      let dashTimers = [];
+
+      function clearDashTimers() {
+        dashTimers.forEach(clearTimeout);
+        dashTimers = [];
+      }
+
+      function renderInitialSlots() {
+        kpiCount.textContent = '8';
+        kpiCountSub.textContent = 'via WhatsApp IA';
+        kpiRev.textContent = 'R$ 540';
+        kpiCardCount.classList.remove('highlight');
+        kpiCardRev.classList.remove('highlight');
+        syncStatus.textContent = 'Sincronizado';
+        syncStatus.style.color = '#A3B3C9';
+
+        slotsList.innerHTML =
+          '<div class="dash-slot">' +
+            '<div class="dash-slot-left">' +
+              '<span class="dash-slot-time">10:30</span>' +
+              '<div class="dash-slot-info">' +
+                '<strong>Lucas Andrade</strong>' +
+                '<small>Atendimento Padrão • R$ 50</small>' +
+              '</div>' +
+            '</div>' +
+            '<span class="dash-badge dash-badge-ok">Confirmado</span>' +
+          '</div>' +
+          '<div class="dash-slot" id="slot-1400">' +
+            '<div class="dash-slot-left">' +
+              '<span class="dash-slot-time">14:00</span>' +
+              '<div class="dash-slot-info">' +
+                '<strong>Horário disponível</strong>' +
+                '<small>Aguardando cliente via WhatsApp</small>' +
+              '</div>' +
+            '</div>' +
+            '<span class="dash-badge dash-badge-free">Livre</span>' +
+          '</div>' +
+          '<div class="dash-slot">' +
+            '<div class="dash-slot-left">' +
+              '<span class="dash-slot-time">16:30</span>' +
+              '<div class="dash-slot-info">' +
+                '<strong>Mariana Costa</strong>' +
+                '<small>Combo Completo • R$ 85</small>' +
+              '</div>' +
+            '</div>' +
+            '<span class="dash-badge dash-badge-ok">Confirmado</span>' +
+          '</div>';
+      }
+
+      function runDashSimulation() {
+        clearDashTimers();
+        renderInitialSlots();
+
+        dashTimers.push(setTimeout(function () {
+          syncStatus.textContent = '● Novo agendamento recebido...';
+          syncStatus.style.color = '#38BDF8';
+        }, 3200));
+
+        dashTimers.push(setTimeout(function () {
+          const slot14 = document.getElementById('slot-1400');
+          if (slot14) {
+            slot14.className = 'dash-slot new-booking';
+            slot14.innerHTML =
+              '<div class="dash-slot-left">' +
+                '<span class="dash-slot-time">14:00</span>' +
+                '<div class="dash-slot-info">' +
+                  '<strong>Rafael Mendes (Novo)</strong>' +
+                  '<small>Combo Completo • R$ 85 • Lembrete agendado</small>' +
+                '</div>' +
+              '</div>' +
+              '<span class="dash-badge dash-badge-ia">✓ Agendado IA</span>';
+          }
+
+          kpiCount.textContent = '9';
+          kpiCountSub.textContent = '+1 agora pelo WhatsApp';
+          kpiRev.textContent = 'R$ 625';
+          kpiCardCount.classList.add('highlight');
+          kpiCardRev.classList.add('highlight');
+          syncStatus.textContent = '✓ Agenda atualizada';
+          syncStatus.style.color = '#4ADE80';
+        }, 5200));
+
+        dashTimers.push(setTimeout(runDashSimulation, 17200));
+      }
+
+      dashReplayBtn.addEventListener('click', runDashSimulation);
+      runDashSimulation();
+    })();
+  </script>
+
+</body>
+</html>
