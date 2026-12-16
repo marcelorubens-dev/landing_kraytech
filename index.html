@@ -8,10 +8,9 @@
   <link rel="icon" type="image/jpeg" href="./logo_kraytech.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Hierarquia de planos em camadas para separar fundo, seções, cards e hardware */
       --bg-base: #0E1525;
       --bg-band: #141E33;
       --bg-card: #19243C;
@@ -24,7 +23,6 @@
       --whats: #1DA851;
       --whats-hover: #189346;
 
-      /* Cores tradicionais WhatsApp Light */
       --wa-header: #008069;
       --wa-status-bar: #006B58;
       --wa-bg: #EFEAE2;
@@ -42,6 +40,7 @@
       --font-heading: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --font-cartoon: 'Fredoka', sans-serif;
     }
 
     * {
@@ -248,29 +247,6 @@
       align-items: center;
     }
 
-    .badge-mono {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 22px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
-
     h1 {
       font-family: var(--font-heading);
       font-size: clamp(2.2rem, 4.2vw, 3.4rem);
@@ -295,16 +271,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 24px;
     }
 
-    .hero-domain {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Realistic Smartphone Frame com halo de contraste para recortar a carcaça */
+    /* Realistic Smartphone Frame */
     .wa-wrapper {
       max-width: 334px;
       width: 100%;
@@ -759,38 +728,8 @@
       background: rgba(17, 27, 33, 0.28);
     }
 
-    .wa-sim-footer {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-      padding: 0 10px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .wa-replay-btn {
-      background: rgba(25, 36, 60, 0.9);
-      border: 1px solid var(--border-subtle);
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .wa-replay-btn:hover {
-      border-color: var(--cyan);
-      background: var(--cyan-glow);
-    }
-
     /* ============================================================
-       FAIXAS DE SEÇÃO ALTERNADAS (SEPARAÇÃO VISUAL CLARA)
+       FAIXAS DE SEÇÃO ALTERNADAS
     ============================================================ */
     section {
       padding: 84px 0;
@@ -806,39 +745,323 @@
     }
 
     /* ============================================================
-       SHOWCASE DO PAINEL DE GESTÃO (NOTEBOOK DESKTOP -> TABLET MOBILE)
+       ANIMAÇÃO DE FLUTUAÇÃO DOS ROBÔS
+    ============================================================ */
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* ============================================================
+       INTERAÇÃO DO ROBÔ COM BALÃO CARTOON ORGÂNICO (HQ)
+    ============================================================ */
+    .bot-host-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 22px;
+      max-width: 780px;
+    }
+
+    .panel-intro .bot-host-row {
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    /* Tamanhos variados e bem maiores para os robôs */
+    .bot-character {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: botFloat 3.8s ease-in-out infinite;
+    }
+
+    .bot-character::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bot-character img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.48));
+    }
+
+    .bot-size-lg {
+      width: 152px;
+      height: 152px;
+    }
+
+    .bot-size-md {
+      width: 134px;
+      height: 134px;
+    }
+
+    .bot-size-sm {
+      width: 122px;
+      height: 122px;
+    }
+
+    /* Balão estilo HQ / Cartoon orgânico */
+    .comic-bubble {
+      position: relative;
+      background: #F8FAFC;
+      color: #0F172A;
+      border: 3px solid #38BDF8;
+      border-radius: 26px 28px 26px 24px;
+      padding: 15px 22px;
+      font-family: var(--font-cartoon);
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-align: left;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.36),
+        4px 5px 0px rgba(56, 189, 248, 0.35);
+      transform: rotate(-0.6deg);
+    }
+
+    .comic-bubble strong {
+      color: #0284C7;
+      font-weight: 700;
+    }
+
+    /* Rabicho curvo orgânico em SVG apontando para a esquerda (robô à esquerda) */
+    .comic-tail-left {
+      position: absolute;
+      left: -21px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 26px;
+      pointer-events: none;
+    }
+
+    /* Rabicho curvo orgânico apontando para a direita (robô à direita) */
+    .comic-tail-right {
+      position: absolute;
+      right: -21px;
+      top: 50%;
+      transform: translateY(-50%) scaleX(-1);
+      width: 22px;
+      height: 26px;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SHOWCASE DO PAINEL + RECORTE AUTÊNTICO DO WHATSAPP
     ============================================================ */
     .panel-intro {
       text-align: center;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto 40px;
     }
 
-    .panel-pills-row {
+    .wa-snippet-wrap {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
+      margin-top: 28px;
     }
 
-    .panel-pill {
+    .wa-snippet-crop {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(0, 128, 105, 0.25);
+      text-align: left;
+    }
+
+    .wa-snippet-bar {
+      background: var(--wa-header);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wa-snippet-sender {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .wa-snippet-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #0A0E17;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wa-snippet-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .wa-snippet-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .wa-snippet-name {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .wa-snippet-name svg {
+      width: 13px;
+      height: 13px;
+      color: #34E075;
+      flex-shrink: 0;
+    }
+
+    .wa-snippet-substatus {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .wa-snippet-wa-badge {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+      opacity: 0.95;
+    }
+
+    .wa-snippet-body {
+      padding: 15px 16px 16px 20px;
+      background-color: #EFEAE2;
+      background-image:
+        radial-gradient(rgba(17, 27, 33, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(0, 128, 105, 0.045) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .wa-snippet-bubble {
+      position: relative;
+      background: #FFFFFF;
+      color: #111B21;
+      padding: 9px 12px 8px;
+      border-radius: 10px;
+      border-top-left-radius: 0;
+      box-shadow: 0 1.5px 2.5px rgba(11, 20, 26, 0.16);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.86rem;
-      color: var(--white);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      gap: 10px;
+      min-height: 40px;
+      max-width: 100%;
     }
 
-    .panel-pill span {
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      font-weight: 700;
+    .wa-snippet-bubble::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -7px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid #FFFFFF;
+      border-left: 7px solid transparent;
+    }
+
+    .wa-snippet-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .wa-snippet-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00A884;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+
+    .wa-snippet-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .wa-snippet-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    .wa-snippet-viewport {
+      position: relative;
+      height: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .wa-snippet-text {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #111B21;
+      white-space: nowrap;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .wa-snippet-text.slide-out {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+
+    .wa-snippet-text.slide-prepare {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: none;
+    }
+
+    .wa-snippet-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      align-self: flex-end;
+      margin-left: 4px;
+      font-size: 0.64rem;
+      color: #667781;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .wa-snippet-stamp svg {
+      width: 14px;
+      height: 14px;
+      color: var(--wa-tick);
     }
 
     /* Carcaça Realista Estilo MacBook no Desktop */
@@ -897,11 +1120,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-    }
-
-    /* Barra inferior exclusiva para o modo Tablet no mobile */
-    .tablet-home-bar {
-      display: none;
     }
 
     .macbook-hinge {
@@ -1199,18 +1417,8 @@
 
     /* Section Headers */
     .section-header {
-      max-width: 640px;
+      max-width: 780px;
       margin-bottom: 44px;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-      display: block;
     }
 
     h2 {
@@ -1265,10 +1473,10 @@
       color: var(--cyan);
       display: grid;
       place-items: center;
-      font-family: var(--font-mono);
-      font-weight: 600;
+      font-family: var(--font-heading);
+      font-weight: 700;
       margin-bottom: 18px;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     .card h3 {
@@ -1309,16 +1517,16 @@
 
     /* Steps */
     .step-number {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--cyan);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: inline-block;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px;
-      border-radius: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     /* CTA Banner com Mascote Bot Kray Tech */
@@ -1343,6 +1551,11 @@
       z-index: 1;
     }
 
+    .cta-content .comic-bubble {
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
     .cta-content h2 {
       max-width: 560px;
       margin-bottom: 14px;
@@ -1365,24 +1578,19 @@
     .cta-bot-stage::before {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
       z-index: 0;
       pointer-events: none;
     }
 
-    @keyframes botFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-
     .cta-bot-img {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 255px;
+      max-width: 270px;
       height: auto;
       object-fit: contain;
       display: block;
@@ -1413,6 +1621,19 @@
     .footer-info a {
       color: var(--cyan);
       text-decoration: none;
+    }
+
+    .footer-whats-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .footer-whats-link img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
     }
 
     /* Responsive Geral */
@@ -1459,20 +1680,71 @@
         text-align: center;
       }
 
+      .cta-content .comic-bubble,
       .cta-content h2,
       .cta-content p {
         margin-left: auto;
         margin-right: auto;
       }
 
+      .comic-tail-right {
+        display: none;
+      }
+
       .cta-bot-img {
-        max-width: 210px;
+        max-width: 225px;
         margin: 0 auto;
       }
     }
 
-    /* OPÇÃO 2: No Mobile (<= 680px), o Notebook vira um Tablet / Painel App vertical elegante */
-   @media (max-width: 680px) {
+    /* Mobile (<= 680px) */
+    @media (max-width: 680px) {
+      .bot-host-row {
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .bot-size-lg {
+        width: 112px;
+        height: 112px;
+      }
+
+      .bot-size-md {
+        width: 100px;
+        height: 100px;
+      }
+
+      .bot-size-sm {
+        width: 94px;
+        height: 94px;
+      }
+
+      .comic-bubble {
+        font-size: 0.96rem;
+        padding: 12px 16px;
+        border-width: 2.5px;
+        border-radius: 20px 22px 20px 18px;
+      }
+
+      .comic-tail-left {
+        left: -17px;
+        width: 18px;
+        height: 22px;
+      }
+
+      .wa-snippet-body {
+        padding: 12px 12px 13px 16px;
+      }
+
+      .wa-snippet-bubble {
+        padding: 8px 10px 7px;
+        gap: 8px;
+      }
+
+      .wa-snippet-text {
+        font-size: 0.78rem;
+      }
+
       .macbook-stage {
         max-width: 100%;
       }
@@ -1480,8 +1752,7 @@
       .macbook-stage::before,
       .macbook-webcam,
       .macbook-hinge,
-      .macbook-base,
-      .tablet-home-bar {
+      .macbook-base {
         display: none;
       }
 
@@ -1529,7 +1800,6 @@
         padding: 4px 9px;
       }
 
-      /* 1 card principal no topo + 2 cards lado a lado embaixo (sem espremer texto) */
       .dash-kpis {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
@@ -1582,7 +1852,6 @@
         margin-bottom: 10px;
       }
 
-      /* Cada horário em 2 linhas bem organizadas, sem cortar nomes */
       .dash-slot {
         flex-direction: column;
         align-items: stretch;
@@ -1653,14 +1922,10 @@
   </header>
 
   <main>
-    <!-- Hero Section (Fundo Base #0E1525) -->
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge-mono">
-            <span class="badge-dot"></span>
-            KRAY TECH • AUTOMAÇÃO E IA
-          </div>
           <h1>Automação e IA para o seu <span>atendimento</span></h1>
           <p class="hero-subtitle">
             Agendamentos e respostas inteligentes no WhatsApp 24 horas por dia. Atenda seus clientes na hora, preencha sua agenda automaticamente e elimine tarefas repetitivas.
@@ -1674,15 +1939,13 @@
               Ver painel em ação
             </a>
           </div>
-          <div class="hero-domain">kraytech.com.br</div>
         </div>
 
-        <!-- Smartphone proporcional (9:19.5) com WhatsApp Light clássico -->
+        <!-- Smartphone (9:19.5) com WhatsApp Light clássico -->
         <div class="wa-wrapper">
           <div class="phone-chassis">
             <div class="phone-bezel">
               <div class="wa-phone" aria-label="Simulação animada de atendimento no WhatsApp">
-                <!-- Barra do Sistema Operacional -->
                 <div class="phone-statusbar" aria-hidden="true">
                   <span>09:42</span>
                   <div class="phone-island">
@@ -1695,7 +1958,6 @@
                   </div>
                 </div>
 
-                <!-- Cabeçalho clássico WhatsApp -->
                 <div class="wa-topbar">
                   <div class="wa-profile">
                     <span class="wa-back">←</span>
@@ -1718,12 +1980,10 @@
                   </div>
                 </div>
 
-                <!-- Área do Chat -->
                 <div class="wa-chat-area" id="wa-chat-feed">
                   <div class="wa-date-chip">Hoje</div>
                 </div>
 
-                <!-- Barra de Digitação -->
                 <div class="wa-input-bar" aria-hidden="true">
                   <div class="wa-input-box">
                     <div class="wa-input-left">
@@ -1740,40 +2000,78 @@
                   </div>
                 </div>
 
-                <!-- Barra de Gesto Inferior do Smartphone -->
                 <div class="phone-home-bar" aria-hidden="true">
                   <span class="phone-home-pill"></span>
                 </div>
               </div>
             </div>
           </div>
-
-          <div class="wa-sim-footer">
-            <span>● Demonstração automática</span>
-            <button type="button" class="wa-replay-btn" id="wa-replay-btn">↻ Repetir</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Seção Showcase do Painel (MacBook no Desktop -> Tablet no Mobile) -->
+    <!-- Seção Showcase do Painel (Robô 1 — Tamanho Grande 152px) -->
     <section id="painel" class="section-elevated">
       <div class="container">
         <div class="panel-intro">
-          <span class="section-tag">// controle total em tempo real</span>
+          <div class="bot-host-row">
+            <div class="bot-character bot-size-lg">
+              <img src="./robo1.png" alt="Assistente Kray Tech mostrando o calendário" />
+            </div>
+            <div class="comic-bubble">
+              <svg class="comic-tail-left" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23 Z" fill="#F8FAFC"/>
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Olha só:</strong> eu organizo sua agenda sozinho e atualizo tudo em tempo real para você!
+            </div>
+          </div>
+
           <h2>Acompanhe toda a sua agenda em um painel simples e direto</h2>
           <p class="section-desc">
             Assim que o cliente confirma pelo WhatsApp, o horário aparece automaticamente na sua tela — organizado por profissional, serviço e status de confirmação.
           </p>
 
-          <div class="panel-pills-row">
-            <div class="panel-pill"><span>01</span> Sincronização instantânea</div>
-            <div class="panel-pill"><span>02</span> Visão clara de horários e valores</div>
-            <div class="panel-pill"><span>03</span> Acesso pelo celular ou computador</div>
+          <!-- Recorte do WhatsApp com animação estilo "digitando..." -->
+          <div class="wa-snippet-wrap" aria-live="polite">
+            <div class="wa-snippet-crop">
+              <div class="wa-snippet-bar">
+                <div class="wa-snippet-sender">
+                  <div class="wa-snippet-avatar">
+                    <img src="./logo_kraytech.jpeg" alt="" aria-hidden="true" />
+                  </div>
+                  <div class="wa-snippet-meta">
+                    <div class="wa-snippet-name">
+                      <span>Agenda Kray Tech</span>
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l2.39 2.18 3.21-.38.75 3.14 2.81 1.61-1.3 2.96 1.3 2.96-2.81 1.61-.75 3.14-3.21-.38L12 22l-2.39-2.18-3.21.38-.75-3.14-2.81-1.61 1.3-2.96-1.3-2.96 2.81-1.61.75-3.14 3.21.38L12 2zm-1.41 13.41l6.36-6.36-1.41-1.41-4.95 4.95-2.12-2.12-1.41 1.41 3.53 3.53z"/>
+                      </svg>
+                    </div>
+                    <span class="wa-snippet-substatus" id="wa-snippet-status">digitando...</span>
+                  </div>
+                </div>
+                <img src="./whats.png" alt="" aria-hidden="true" class="wa-snippet-wa-badge" />
+              </div>
+
+              <div class="wa-snippet-body">
+                <div class="wa-snippet-bubble">
+                  <div class="wa-snippet-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="wa-snippet-viewport">
+                    <span class="wa-snippet-text" id="panel-ticker-text">Sincronização instantânea com o WhatsApp</span>
+                  </div>
+                  <span class="wa-snippet-stamp" aria-hidden="true">
+                    09:42
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Dispositivo Adaptativo: MacBook no Desktop / Tablet no Mobile -->
+        <!-- MacBook no Desktop / Interface Nativa no Mobile -->
         <div class="macbook-stage">
           <div class="macbook-lid">
             <div class="macbook-webcam" aria-hidden="true"></div>
@@ -1824,15 +2122,10 @@
                   </div>
 
                   <div class="dash-slots" id="dash-slots-list">
-                    <!-- Preenchido e animado via JS -->
+                    <!-- Preenchido via JS -->
                   </div>
                 </div>
               </div>
-            </div>
-
-            <!-- Barra inferior do modo Tablet (visível apenas no celular) -->
-            <div class="tablet-home-bar" aria-hidden="true">
-              <span></span>
             </div>
           </div>
 
@@ -1840,20 +2133,27 @@
           <div class="macbook-base" aria-hidden="true">
             <div class="macbook-notch"></div>
           </div>
-
-          <div class="wa-sim-footer">
-            <span>● Sincronização automática com o WhatsApp</span>
-            <button type="button" class="wa-replay-btn" id="dash-replay-btn">↻ Repetir</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Benefícios (Fundo Base #0E1525 + Cards Sólidos #19243C) -->
+    <!-- Benefícios (Robô 2 — Tamanho Médio 134px) -->
     <section id="beneficios">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">// por que automatizar</span>
+          <div class="bot-host-row">
+            <div class="bot-character bot-size-md">
+              <img src="./robo2.png" alt="Assistente Kray Tech atendendo no headset" />
+            </div>
+            <div class="comic-bubble">
+              <svg class="comic-tail-left" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23 Z" fill="#F8FAFC"/>
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Enquanto você foca no trabalho:</strong> eu atendo todo mundo no WhatsApp 24 horas por dia!
+            </div>
+          </div>
+
           <h2>Seu atendimento funcionando mesmo quando você está ocupado</h2>
           <p class="section-desc">
             Não perca clientes por demora na resposta. Nossa inteligência artificial conversa de forma natural, entende o que o cliente precisa e organiza sua agenda.
@@ -1888,11 +2188,23 @@
       </div>
     </section>
 
-    <!-- Segmentos (Faixa Elevada #141E33 + Cards Sólidos #19243C) -->
+    <!-- Segmentos (Robô 3 — Tamanho Grande 144px) -->
     <section id="segmentos" class="section-elevated">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">// soluções sob medida</span>
+          <div class="bot-host-row">
+            <div class="bot-character bot-size-lg" style="width: 144px; height: 144px;">
+              <img src="./robo3.png" alt="Assistente Kray Tech ajustando configurações" />
+            </div>
+            <div class="comic-bubble">
+              <svg class="comic-tail-left" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23 Z" fill="#F8FAFC"/>
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Me conta como é seu negócio:</strong> eu me adapto certinho às suas regras e rotina!
+            </div>
+          </div>
+
           <h2>Adaptado à rotina do seu negócio</h2>
           <p class="section-desc">
             Configuramos a personalidade, os serviços, os valores e as regras de atendimento específicas da sua empresa.
@@ -1927,17 +2239,29 @@
       </div>
     </section>
 
-    <!-- Como Funciona (Fundo Base #0E1525 + Cards Sólidos #19243C) -->
+    <!-- Como Funciona (Robô 4 — Tamanho 124px) -->
     <section id="como-funciona">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">// implantação rápida</span>
+          <div class="bot-host-row">
+            <div class="bot-character bot-size-sm">
+              <img src="./robo4.png" alt="Assistente Kray Tech fazendo sinal de positivo" />
+            </div>
+            <div class="comic-bubble">
+              <svg class="comic-tail-left" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23 Z" fill="#F8FAFC"/>
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Fica tranquilo:</strong> em 3 passos simples eu já estou trabalhando por você!
+            </div>
+          </div>
+
           <h2>Como colocamos no ar para você</h2>
         </div>
 
         <div class="grid-3">
           <div class="card">
-            <span class="step-number">PASSO 01</span>
+            <span class="step-number">Passo 1</span>
             <h3>Mapeamento e Configuração</h3>
             <p>
               Reunimos os serviços, horários de funcionamento, preços e dúvidas frequentes do seu negócio para treinar o seu assistente.
@@ -1945,7 +2269,7 @@
           </div>
 
           <div class="card">
-            <span class="step-number">PASSO 02</span>
+            <span class="step-number">Passo 2</span>
             <h3>Conexão com seu WhatsApp</h3>
             <p>
               Integramos o assistente ao número da sua empresa e conectamos a agenda online para gestão em tempo real.
@@ -1953,7 +2277,7 @@
           </div>
 
           <div class="card">
-            <span class="step-number">PASSO 03</span>
+            <span class="step-number">Passo 3</span>
             <h3>Acompanhamento Contínuo</h3>
             <p>
               Você acompanha todas as conversas e agendamentos pelo painel de gestão, com suporte direto da equipe Kray Tech.
@@ -1963,12 +2287,19 @@
       </div>
     </section>
 
-    <!-- CTA Final com Mascote Bot Kray Tech -->
+    <!-- CTA Final (bot_kraytech.png grande à direita apontando para o balão cartoon) -->
     <section>
       <div class="container">
         <div class="cta-box">
           <div class="cta-content">
-            <span class="section-tag">// dê o próximo passo</span>
+            <div class="comic-bubble">
+              <svg class="comic-tail-right" viewBox="0 0 22 26" fill="none" aria-hidden="true">
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23 Z" fill="#F8FAFC"/>
+                <path d="M22 3 C12 7, 5 11, 2 14 C6 17, 13 20, 22 23" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <strong>Quer testar agora?</strong> Me manda um oi no WhatsApp e veja como eu converso!
+            </div>
+
             <h2>Quer ver como a IA atende seus clientes na prática?</h2>
             <p>
               Converse agora com nosso assistente de demonstração no WhatsApp ou agende uma apresentação rápida para o seu negócio.
@@ -2001,7 +2332,13 @@
       </a>
       <div class="footer-info">
         <p><strong>Kray Tech — Automação e IA</strong> • Campo Largo / Curitiba - PR</p>
-        <p>Contato: <a href="mailto:contato@kraytech.com.br">contato@kraytech.com.br</a> • <a href="https://kraytech.com.br">kraytech.com.br</a></p>
+        <p>
+          <a href="https://wa.me/5541992802240" target="_blank" rel="noopener" class="footer-whats-link">
+            <img src="./whats.png" alt="" aria-hidden="true" />
+            WhatsApp (41) 99280-2240
+          </a>
+          • <a href="mailto:contato@kraytech.com.br">contato@kraytech.com.br</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -2011,7 +2348,6 @@
     (function () {
       const chatFeed = document.getElementById('wa-chat-feed');
       const statusText = document.getElementById('wa-status-text');
-      const replayBtn = document.getElementById('wa-replay-btn');
 
       const doubleTickSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg>';
 
@@ -2108,11 +2444,44 @@
         timers.push(setTimeout(runSimulation, elapsed + 12000));
       }
 
-      replayBtn.addEventListener('click', runSimulation);
       runSimulation();
     })();
 
-    /* 2. Simulação do Painel de Agenda */
+    /* 2. Roleta no Recorte da Tela do WhatsApp acima do Painel */
+    (function () {
+      const tickerEl = document.getElementById('panel-ticker-text');
+      const snippetStatus = document.getElementById('wa-snippet-status');
+      if (!tickerEl) return;
+
+      const phrases = [
+        'Sincronização instantânea com o WhatsApp',
+        'Visão clara de horários e valores',
+        'Acesso pelo celular ou computador'
+      ];
+
+      let index = 0;
+
+      setInterval(function () {
+        if (snippetStatus) snippetStatus.textContent = 'digitando...';
+        tickerEl.classList.add('slide-out');
+
+        setTimeout(function () {
+          index = (index + 1) % phrases.length;
+          tickerEl.textContent = phrases[index];
+          tickerEl.classList.remove('slide-out');
+          tickerEl.classList.add('slide-prepare');
+
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              tickerEl.classList.remove('slide-prepare');
+              if (snippetStatus) snippetStatus.textContent = 'online';
+            });
+          });
+        }, 360);
+      }, 3200);
+    })();
+
+    /* 3. Simulação do Painel de Agenda */
     (function () {
       const slotsList = document.getElementById('dash-slots-list');
       const kpiCount = document.getElementById('kpi-count');
@@ -2121,7 +2490,6 @@
       const kpiCardCount = document.getElementById('kpi-card-count');
       const kpiCardRev = document.getElementById('kpi-card-rev');
       const syncStatus = document.getElementById('dash-sync-status');
-      const dashReplayBtn = document.getElementById('dash-replay-btn');
 
       let dashTimers = [];
 
@@ -2208,7 +2576,6 @@
         dashTimers.push(setTimeout(runDashSimulation, 17200));
       }
 
-      dashReplayBtn.addEventListener('click', runDashSimulation);
       runDashSimulation();
     })();
   </script>
