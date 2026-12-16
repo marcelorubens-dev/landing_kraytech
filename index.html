@@ -11,10 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #0E1525;
-      --bg-band: #141E33;
-      --bg-card: #19243C;
-      --bg-card-hover: #1E2B47;
+      /* Fundo do main mais leve/aliviado (ardósia neutro), mantendo os cards intactos */
+      --bg-base: #161C2A;
+      --bg-band: #1C2334;
+      --bg-card: #0F172A;
+      --bg-card-hover: #131E36;
       --bg-deep: #090D16;
 
       --cyan: #38BDF8;
@@ -33,10 +34,10 @@
       --wa-muted: #667781;
 
       --white: #F8FAFC;
-      --text-muted: #A3B3C9;
-      --border-subtle: rgba(148, 163, 184, 0.24);
-      --border-band: rgba(56, 189, 248, 0.16);
-      --border-cyan: rgba(56, 189, 248, 0.45);
+      --text-muted: #CBD5E1;
+      --border-subtle: rgba(148, 163, 184, 0.28);
+      --border-band: rgba(148, 163, 184, 0.16);
+      --border-cyan: rgba(56, 189, 248, 0.48);
       --font-heading: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -62,10 +63,9 @@
       overflow-x: hidden;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.18), transparent 40%),
-        radial-gradient(circle at 15% 65%, rgba(56, 189, 248, 0.08), transparent 45%),
-        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
+        radial-gradient(circle at 78% 12%, rgba(56, 189, 248, 0.08), transparent 42%),
+        radial-gradient(rgba(203, 213, 225, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
     }
 
     .container {
@@ -285,7 +285,7 @@
       content: "";
       position: absolute;
       inset: -18px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
       z-index: 0;
       pointer-events: none;
     }
@@ -297,7 +297,7 @@
       padding: 4px;
       border-radius: 46px;
       box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.72),
+        0 28px 60px rgba(0, 0, 0, 0.65),
         0 0 0 1px rgba(148, 163, 184, 0.35),
         inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
@@ -738,10 +738,8 @@
 
     .section-elevated {
       background-color: var(--bg-band);
-      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%);
       border-top: 1px solid var(--border-band);
       border-bottom: 1px solid var(--border-band);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     /* ============================================================
@@ -768,7 +766,6 @@
       margin: 0 auto 24px;
     }
 
-    /* Tamanhos variados e bem maiores para os robôs */
     .bot-character {
       position: relative;
       flex-shrink: 0;
@@ -783,7 +780,7 @@
       position: absolute;
       inset: 8%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 72%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 72%);
       z-index: 0;
       pointer-events: none;
     }
@@ -838,7 +835,6 @@
       font-weight: 700;
     }
 
-    /* Rabicho curvo orgânico em SVG apontando para a esquerda (robô à esquerda) */
     .comic-tail-left {
       position: absolute;
       left: -21px;
@@ -849,7 +845,6 @@
       pointer-events: none;
     }
 
-    /* Rabicho curvo orgânico apontando para a direita (robô à direita) */
     .comic-tail-right {
       position: absolute;
       right: -21px;
@@ -882,7 +877,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.48),
+        0 18px 42px rgba(0, 0, 0, 0.45),
         0 0 0 1px rgba(0, 128, 105, 0.25);
       text-align: left;
     }
@@ -1075,7 +1070,7 @@
       content: "";
       position: absolute;
       inset: -16px 4% 12px;
-      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
       z-index: 0;
       pointer-events: none;
     }
@@ -1091,7 +1086,7 @@
       border-radius: 24px 24px 0 0;
       padding: 12px 16px 16px;
       box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.72),
+        0 26px 60px rgba(0, 0, 0, 0.65),
         0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
@@ -1142,7 +1137,7 @@
       background: linear-gradient(90deg, #9CA1A9 0%, #E2E5EA 3%, #CFD4DC 50%, #E2E5EA 97%, #9CA1A9 100%);
       border-radius: 3px 3px 16px 16px;
       box-shadow:
-        0 18px 34px rgba(0, 0, 0, 0.68),
+        0 18px 34px rgba(0, 0, 0, 0.62),
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -1453,8 +1448,8 @@
       border-radius: 18px;
       padding: 30px;
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        0 18px 38px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
     }
 
@@ -1464,19 +1459,52 @@
       transform: translateY(-4px);
     }
 
-    .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-heading);
-      font-weight: 700;
-      margin-bottom: 18px;
-      font-size: 1.05rem;
+    /* Ilustrações 3D em destaque nos Cards de Benefícios */
+    .benefit-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 28px;
+    }
+
+    .card-icon-3d {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s ease;
+    }
+
+    .card-icon-3d::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, transparent 72%);
+      z-index: 0;
+      transition: transform 0.28s ease;
+    }
+
+    .card:hover .card-icon-3d {
+      transform: translateY(-5px) scale(1.05);
+    }
+
+    .card:hover .card-icon-3d::before {
+      transform: scale(1.12);
+    }
+
+    .card-icon-3d img {
+      position: relative;
+      z-index: 1;
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
     }
 
     .card h3 {
@@ -1498,7 +1526,7 @@
       border-top: 1px solid rgba(148, 163, 184, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 11px;
     }
 
     .niche-list li {
@@ -1506,13 +1534,25 @@
       font-size: 0.93rem;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .niche-list li::before {
-      content: "✓";
+    .niche-check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       color: var(--cyan);
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .niche-check-badge svg {
+      width: 13px;
+      height: 13px;
     }
 
     /* Steps */
@@ -1531,7 +1571,7 @@
 
     /* CTA Banner com Mascote Bot Kray Tech */
     .cta-box {
-      background: linear-gradient(135deg, #1B2742, #121B2E);
+      background: linear-gradient(135deg, #0F172A, #15213B);
       border: 1px solid var(--border-cyan);
       border-radius: 24px;
       padding: 44px 48px;
@@ -1540,7 +1580,7 @@
       gap: 32px;
       align-items: center;
       box-shadow:
-        0 24px 54px rgba(0, 0, 0, 0.48),
+        0 24px 54px rgba(0, 0, 0, 0.52),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
       position: relative;
       overflow: hidden;
@@ -1598,42 +1638,44 @@
       animation: botFloat 4.2s ease-in-out infinite;
     }
 
-    /* Footer */
+    /* Footer Centralizado */
     footer {
       background: var(--bg-deep);
       border-top: 1px solid var(--border-subtle);
-      padding: 44px 0;
+      padding: 48px 0;
     }
 
-    .footer-grid {
+    .footer-centered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .footer-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-info {
+      justify-content: center;
+      gap: 10px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .footer-info a {
+    .footer-meta a {
       color: var(--cyan);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
 
-    .footer-whats-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
+    .footer-meta a:hover {
+      color: var(--white);
     }
 
-    .footer-whats-link img {
-      width: 16px;
-      height: 16px;
-      object-fit: contain;
+    .footer-sep {
+      color: rgba(148, 163, 184, 0.45);
     }
 
     /* Responsive Geral */
@@ -1730,6 +1772,16 @@
         left: -17px;
         width: 18px;
         height: 22px;
+      }
+
+      .card-icon-3d {
+        width: 120px;
+        height: 120px;
+      }
+
+      .card-icon-3d img {
+        width: 110px;
+        height: 110px;
       }
 
       .wa-snippet-body {
@@ -2010,7 +2062,7 @@
       </div>
     </section>
 
-    <!-- Seção Showcase do Painel (Robô 1 — Tamanho Grande 152px) -->
+    <!-- Seção Showcase do Painel (Robô 1) -->
     <section id="painel" class="section-elevated">
       <div class="container">
         <div class="panel-intro">
@@ -2137,7 +2189,7 @@
       </div>
     </section>
 
-    <!-- Benefícios (Robô 2 — Tamanho Médio 134px) -->
+    <!-- Benefícios (Robô 2 + Ícones 3D em Destaque) -->
     <section id="beneficios">
       <div class="container">
         <div class="section-header">
@@ -2161,24 +2213,30 @@
         </div>
 
         <div class="grid-3">
-          <div class="card">
-            <div class="card-icon">24/7</div>
+          <div class="card benefit-card">
+            <div class="card-icon-3d">
+              <img src="./icone_atendimento.png" alt="Atendimento imediato 24/7" />
+            </div>
             <h3>Atendimento imediato</h3>
             <p>
               Respostas em segundos no WhatsApp, inclusive à noite, nos fins de semana e durante os horários de pico do seu negócio.
             </p>
           </div>
 
-          <div class="card">
-            <div class="card-icon">⇄</div>
+          <div class="card benefit-card">
+            <div class="card-icon-3d">
+              <img src="./icone_agenda.png" alt="Agendamento integrado" />
+            </div>
             <h3>Agendamento integrado</h3>
             <p>
               O assistente consulta horários livres, agenda, reagenda ou cancela diretamente na sua grade, sem conflitos de horário.
             </p>
           </div>
 
-          <div class="card">
-            <div class="card-icon">✓</div>
+          <div class="card benefit-card">
+            <div class="card-icon-3d">
+              <img src="./icone_lembrete.png" alt="Menos faltas na agenda" />
+            </div>
             <h3>Menos faltas na agenda</h3>
             <p>
               Envio automático de confirmações e lembretes antes do atendimento, reduzindo horários vagos e esquecimentos.
@@ -2188,7 +2246,7 @@
       </div>
     </section>
 
-    <!-- Segmentos (Robô 3 — Tamanho Grande 144px) -->
+    <!-- Segmentos (Robô 3) -->
     <section id="segmentos" class="section-elevated">
       <div class="container">
         <div class="section-header">
@@ -2218,9 +2276,24 @@
               Deixe seus clientes escolherem o profissional, o serviço e o melhor horário sem interromper quem está atendendo na cadeira.
             </p>
             <ul class="niche-list">
-              <li>Escolha automática de profissional e serviço</li>
-              <li>Consulta de preços e duração de cada procedimento</li>
-              <li>Painel simples para acompanhar os horários do dia</li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Escolha automática de profissional e serviço
+              </li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Consulta de preços e duração de cada procedimento
+              </li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Painel simples para acompanhar os horários do dia
+              </li>
             </ul>
           </div>
 
@@ -2230,16 +2303,31 @@
               Acolhimento humanizado e discreto para triagem inicial, dúvidas sobre convênios ou sessões e marcação de consultas.
             </p>
             <ul class="niche-list">
-              <li>Atendimento cordial e alinhado ao perfil da clínica</li>
-              <li>Organização de sessões recorrentes e retornos</li>
-              <li>Lembretes automáticos para confirmação de presença</li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Atendimento cordial e alinhado ao perfil da clínica
+              </li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Organização de sessões recorrentes e retornos
+              </li>
+              <li>
+                <span class="niche-check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Lembretes automáticos para confirmação de presença
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Como Funciona (Robô 4 — Tamanho 124px) -->
+    <!-- Como Funciona (Robô 4) -->
     <section id="como-funciona">
       <div class="container">
         <div class="section-header">
@@ -2287,7 +2375,7 @@
       </div>
     </section>
 
-    <!-- CTA Final (bot_kraytech.png grande à direita apontando para o balão cartoon) -->
+    <!-- CTA Final -->
     <section>
       <div class="container">
         <div class="cta-box">
@@ -2318,9 +2406,9 @@
     </section>
   </main>
 
-  <!-- Rodapé -->
+  <!-- Rodapé Centralizado -->
   <footer>
-    <div class="container footer-grid">
+    <div class="container footer-centered">
       <a href="#" class="brand-link" aria-label="Kray Tech — Automação e IA">
         <div class="brand-k-box">
           <img src="./logo_kraytech.jpeg" alt="Símbolo Kray Tech" class="brand-k-img" />
@@ -2330,15 +2418,11 @@
           <div class="brand-tagline">AUTOMAÇÃO E IA</div>
         </div>
       </a>
-      <div class="footer-info">
-        <p><strong>Kray Tech — Automação e IA</strong> • Campo Largo / Curitiba - PR</p>
-        <p>
-          <a href="https://wa.me/5541992802240" target="_blank" rel="noopener" class="footer-whats-link">
-            <img src="./whats.png" alt="" aria-hidden="true" />
-            WhatsApp (41) 99280-2240
-          </a>
-          • <a href="mailto:contato@kraytech.com.br">contato@kraytech.com.br</a>
-        </p>
+
+      <div class="footer-meta">
+        <span>Campo Largo / PR</span>
+        <span class="footer-sep">•</span>
+        <a href="mailto:contato@kraytech.com.br">contato@kraytech.com.br</a>
       </div>
     </div>
   </footer>
@@ -2505,7 +2589,7 @@
         kpiCardCount.classList.remove('highlight');
         kpiCardRev.classList.remove('highlight');
         syncStatus.textContent = 'Sincronizado';
-        syncStatus.style.color = '#A3B3C9';
+        syncStatus.style.color = '#CBD5E1';
 
         slotsList.innerHTML =
           '<div class="dash-slot">' +
