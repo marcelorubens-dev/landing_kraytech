@@ -1472,53 +1472,36 @@
     }
 
     /* OPÇÃO 2: No Mobile (<= 680px), o Notebook vira um Tablet / Painel App vertical elegante */
-    @media (max-width: 680px) {
+   @media (max-width: 680px) {
       .macbook-stage {
-        max-width: 420px;
+        max-width: 100%;
       }
 
+      .macbook-stage::before,
+      .macbook-webcam,
       .macbook-hinge,
-      .macbook-base {
+      .macbook-base,
+      .tablet-home-bar {
         display: none;
       }
 
       .macbook-lid {
         width: 100%;
-        background: linear-gradient(145deg, #334155, #141923);
-        border: 2px solid #475569;
-        border-radius: 30px;
-        padding: 12px 10px 10px;
-        box-shadow:
-          0 24px 52px rgba(0, 0, 0, 0.72),
-          0 0 0 1px rgba(255, 255, 255, 0.12),
-          inset 0 1px 1px rgba(255, 255, 255, 0.25);
-      }
-
-      .macbook-webcam {
-        width: 8px;
-        height: 8px;
-        margin-bottom: 10px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        box-shadow: none;
       }
 
       .macbook-screen {
-        border-radius: 20px;
-      }
-
-      .tablet-home-bar {
-        display: flex;
-        justify-content: center;
-        padding-top: 9px;
-      }
-
-      .tablet-home-bar span {
-        width: 96px;
-        height: 4px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.45);
+        background: #0B111E;
+        border: 1px solid var(--border-cyan);
+        border-radius: 18px;
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
       }
 
       .browser-bar {
-        padding: 9px 12px;
+        padding: 10px 14px;
       }
 
       .browser-dots {
@@ -1546,70 +1529,96 @@
         padding: 4px 9px;
       }
 
+      /* 1 card principal no topo + 2 cards lado a lado embaixo (sem espremer texto) */
       .dash-kpis {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .dash-kpis .dash-kpi-card:first-child {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+
+      .dash-kpis .dash-kpi-card:first-child .dash-kpi-label {
+        margin-bottom: 0;
+        font-size: 0.84rem;
+      }
+
+      .dash-kpis .dash-kpi-card:first-child .dash-kpi-value {
+        font-size: 1.45rem;
+      }
+
+      .dash-kpis .dash-kpi-card:first-child .dash-kpi-sub {
+        margin-top: 0;
       }
 
       .dash-kpi-card {
-        padding: 10px 10px;
+        padding: 12px 14px;
         border-radius: 10px;
       }
 
       .dash-kpi-label {
-        font-size: 0.68rem;
+        font-size: 0.74rem;
       }
 
       .dash-kpi-value {
-        font-size: 1.18rem;
+        font-size: 1.3rem;
       }
 
       .dash-kpi-sub {
-        font-size: 0.62rem;
+        font-size: 0.68rem;
       }
 
       .dash-schedule-box {
-        padding: 12px;
+        padding: 14px;
       }
 
       .dash-schedule-head {
-        font-size: 0.7rem;
+        font-size: 0.72rem;
+        margin-bottom: 10px;
       }
 
+      /* Cada horário em 2 linhas bem organizadas, sem cortar nomes */
       .dash-slot {
-        flex-direction: row;
-        align-items: center;
-        padding: 10px 12px;
-        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+        gap: 8px;
+        position: relative;
       }
 
       .dash-slot-left {
-        gap: 10px;
-        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
       }
 
       .dash-slot-time {
-        font-size: 0.76rem;
-        padding: 4px 7px;
+        font-size: 0.78rem;
+        padding: 4px 9px;
       }
 
       .dash-slot-info strong {
-        font-size: 0.86rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 0.92rem;
+        white-space: normal;
       }
 
       .dash-slot-info small {
-        font-size: 0.72rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 0.78rem;
+        white-space: normal;
+        margin-top: 2px;
       }
 
       .dash-badge {
-        font-size: 0.66rem;
-        padding: 4px 9px;
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 0.68rem;
+        padding: 4px 10px;
       }
     }
   </style>
