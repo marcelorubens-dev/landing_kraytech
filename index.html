@@ -11,16 +11,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Fundo puxado para o azul profundo, destacando os cards em marinho escuro */
+      /* Fundo puxado para o azul profundo, destacando os cards */
       --bg-base: #15243A;
       --bg-band: #1B2E4A;
-      --bg-card: #0B1222;
-      --bg-card-hover: #0F192E;
+      --bg-card: #F1F5F9;
+      --bg-card-hover: #FFFFFF;
       --bg-deep: #070B14;
 
       /* Azul mais aceso (igual ao centro luminoso dos olhos do robozinho) */
       --cyan: #5CEBFF;
       --cyan-hover: #8FF4FF;
+      --cyan-dark: #0095D9;
       --cyan-glow: rgba(0, 180, 255, 0.24);
       --cyan-text-glow: 0 0 12px rgba(0, 180, 255, 0.48), 0 0 2px rgba(143, 244, 255, 0.4);
       --whats: #1DA851;
@@ -37,7 +38,10 @@
 
       --white: #F8FAFC;
       --text-muted: #D2E0F0;
+      --card-title: #0B1222;
+      --card-text: #334155;
       --border-subtle: rgba(92, 235, 255, 0.3);
+      --border-card: rgba(0, 149, 217, 0.32);
       --border-band: rgba(92, 235, 255, 0.22);
       --border-cyan: rgba(92, 235, 255, 0.68);
       --font-heading: 'Space Grotesk', sans-serif;
@@ -546,7 +550,6 @@
       }
     }
 
-    /* Animação de foco na tela do notebook: aumenta levemente, brilha e volta */
     @keyframes focusPop {
       0% {
         transform: scale(1);
@@ -1478,12 +1481,18 @@
       margin-bottom: 14px;
     }
 
+    /* Apenas os 3 subtítulos das seções no azul cintilante */
+    .section-header h2 {
+      color: var(--cyan);
+      text-shadow: var(--cyan-text-glow);
+    }
+
     .section-desc {
       color: var(--text-muted);
       font-size: 1.02rem;
     }
 
-    /* Cards Sólidos com Flutuação Elevada */
+    /* Cards INVERTIDOS: Fundo claro/gelo + Tipografia escura */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1498,24 +1507,24 @@
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-card);
       border-radius: 18px;
       padding: 30px;
       box-shadow:
-        0 26px 52px rgba(3, 7, 18, 0.68),
-        0 8px 18px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(92, 235, 255, 0.22);
+        0 26px 52px rgba(3, 7, 18, 0.56),
+        0 8px 18px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .card:hover {
       background: var(--bg-card-hover);
-      border-color: var(--border-cyan);
+      border-color: var(--cyan-dark);
       transform: translateY(-7px);
       box-shadow:
-        0 34px 64px rgba(3, 7, 18, 0.78),
-        0 0 24px rgba(0, 180, 255, 0.16),
-        inset 0 1px 0 rgba(92, 235, 255, 0.35);
+        0 34px 64px rgba(3, 7, 18, 0.68),
+        0 0 28px rgba(0, 180, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
     /* Ilustrações 3D em destaque nos Cards de Benefícios */
@@ -1543,7 +1552,7 @@
       position: absolute;
       inset: 12px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(92, 235, 255, 0.3) 0%, transparent 72%);
+      background: radial-gradient(circle, rgba(0, 149, 217, 0.22) 0%, transparent 72%);
       z-index: 0;
       transition: transform 0.28s ease;
     }
@@ -1563,18 +1572,18 @@
       height: 132px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.58));
+      filter: drop-shadow(0 14px 20px rgba(11, 18, 34, 0.34));
     }
 
     .card h3 {
       font-family: var(--font-heading);
       font-size: 1.24rem;
       margin-bottom: 10px;
-      color: var(--white);
+      color: var(--card-title);
     }
 
     .card p {
-      color: var(--text-muted);
+      color: var(--card-text);
       font-size: 0.96rem;
     }
 
@@ -1582,15 +1591,16 @@
       list-style: none;
       margin-top: 18px;
       padding-top: 16px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-top: 1px solid rgba(11, 18, 34, 0.12);
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
 
     .niche-list li {
-      color: var(--white);
+      color: var(--card-title);
       font-size: 0.93rem;
+      font-weight: 500;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -1600,14 +1610,13 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(0, 180, 255, 0.18);
-      border: 1px solid rgba(92, 235, 255, 0.58);
-      color: var(--cyan);
+      background: rgba(0, 149, 217, 0.14);
+      border: 1px solid rgba(0, 149, 217, 0.52);
+      color: var(--cyan-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(0, 180, 255, 0.25);
     }
 
     .niche-check-badge svg {
@@ -1615,15 +1624,14 @@
       height: 13px;
     }
 
-    /* Steps — Texto limpo em azul luminoso (sem pílula) */
+    /* Steps — Azul fechado com bom contraste no card claro */
     .step-number {
       font-family: var(--font-heading);
       font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--cyan);
-      text-shadow: var(--cyan-text-glow);
+      color: var(--cyan-dark);
       margin-bottom: 12px;
       display: block;
     }
@@ -2031,7 +2039,7 @@
         <a href="#como-funciona">Como funciona</a>
       </nav>
 
-      <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Vim%20pelo%20site%20kraytech.com.br%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-whats btn-sm">
+      <a href="https://wa.me/5541992255084?text=Ol%C3%A1!%20Vim%20pelo%20site%20kraytech.com.br%20e%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener" class="btn btn-whats btn-sm">
         <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
         Agendar demonstração
       </a>
@@ -2048,7 +2056,7 @@
             Agendamentos e respostas inteligentes no WhatsApp 24 horas por dia. Atenda seus clientes na hora, preencha sua agenda automaticamente e elimine tarefas repetitivas.
           </p>
           <div class="hero-actions">
-            <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Quero%20testar%20o%20assistente%20de%20IA%20da%20Kray%20Tech." target="_blank" rel="noopener" class="btn btn-whats">
+            <a href="https://wa.me/5541992255084?text=Ol%C3%A1!%20Quero%20testar%20o%20assistente%20de%20IA%20da%20Kray%20Tech." target="_blank" rel="noopener" class="btn btn-whats">
               <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
               Testar assistente no WhatsApp
             </a>
@@ -2457,7 +2465,7 @@
             <p>
               Converse agora com nosso assistente de demonstração no WhatsApp ou agende uma apresentação rápida para o seu negócio.
             </p>
-            <a href="https://wa.me/5541992802240?text=Ol%C3%A1!%20Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20Kray%20Tech%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn btn-whats">
+            <a href="https://wa.me/5541992255084?text=Ol%C3%A1!%20Gostaria%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20Kray%20Tech%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn btn-whats">
               <img src="./whats.png" alt="" aria-hidden="true" class="btn-whats-icon" />
               Falar com a Kray Tech no WhatsApp
             </a>
@@ -2693,13 +2701,11 @@
         clearDashTimers();
         renderInitialSlots();
 
-        // 1. Aviso de chegada bem rápido (1.4s)
         dashTimers.push(setTimeout(function () {
           syncStatus.textContent = '● Novo agendamento recebido...';
           syncStatus.style.color = '#5CEBFF';
         }, 1400));
 
-        // 2. Slot das 14:00 entra em foco e salta (2.3s)
         dashTimers.push(setTimeout(function () {
           const slot14 = document.getElementById('slot-1400');
           if (slot14) {
@@ -2718,20 +2724,17 @@
           syncStatus.style.color = '#4ADE80';
         }, 2300));
 
-        // 3. KPI "Agendados hoje" pula logo em seguida (2.9s)
         dashTimers.push(setTimeout(function () {
           kpiCount.textContent = '9';
           kpiCountSub.textContent = '+1 agora pelo WhatsApp';
           kpiCardCount.classList.add('highlight');
         }, 2900));
 
-        // 4. KPI "Previsto no dia" pula por último (3.3s)
         dashTimers.push(setTimeout(function () {
           kpiRev.textContent = 'R$ 625';
           kpiCardRev.classList.add('highlight');
         }, 3300));
 
-        // 5. Reinicia o ciclo bem mais rápido (8.5s)
         dashTimers.push(setTimeout(runDashSimulation, 8500));
       }
 
